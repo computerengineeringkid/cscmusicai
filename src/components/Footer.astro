@@ -1,0 +1,142 @@
+---
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="top" data-reveal>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <defs>
+              <linearGradient id="sphinx-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c084fc" />
+                <stop offset="50%" stop-color="#f472b6" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M4 24 L16 4 L28 24 Z"
+              fill="none"
+              stroke="url(#sphinx-grad)"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <circle cx="16" cy="18" r="3" fill="url(#sphinx-grad)" />
+          </svg>
+        </span>
+        <span class="brand-text">Sphinx Records</span>
+      </div>
+      <p class="kicker">Where AI Meets Music.</p>
+    </div>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="bottom">
+      <div class="credits">
+        <span class="credit-label">Created by</span>
+        <span class="credit-value">Amari Bullard</span>
+      </div>
+      <div class="credits">
+        <span class="credit-label">Course</span>
+        <span class="credit-value">CSC150 at UAT</span>
+      </div>
+      <div class="credits">
+        <span class="credit-label">Released</span>
+        <span class="credit-value">April 2026</span>
+      </div>
+    </div>
+
+    <p class="fineprint">
+      Music generated with Suno and Udio. Site engineered with Astro and Claude.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    z-index: 2;
+    padding: 3rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
+    border-top: 1px solid var(--border);
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.35));
+  }
+
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .brand-mark {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.45rem;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+  }
+
+  .brand-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .kicker {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    margin-bottom: 2rem;
+  }
+
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 3rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .credits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .credit-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+  }
+
+  .credit-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .fineprint {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,283 @@
+---
+import { songs } from '../data/songs';
+---
+
+<section id="catalog" class="catalog">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <span class="eyebrow">The Catalog</span>
+      <h2 class="section-title">Ten tracks. <span class="gradient-text">Zero rules.</span></h2>
+      <p class="section-sub">
+        From late night lo-fi to bass heavy gaming anthems, every song was prompted, shaped, and
+        curated to live inside the Sphinx Records universe. Click any card to listen on its
+        original platform.
+      </p>
+    </header>
+
+    <ul class="grid">
+      {
+        songs.map((song, i) => (
+          <li
+            class={`card tool-${song.tool.toLowerCase()}`}
+            data-reveal
+            data-reveal-delay={(i % 4) + 1}
+          >
+            <div class="card-bg" aria-hidden="true" />
+            <div class="card-top">
+              <span class="number">{String(song.id).padStart(2, '0')}</span>
+              <span class={`pill pill-${song.tool.toLowerCase()}`}>
+                <span class="pill-dot" aria-hidden="true" />
+                {song.tool}
+              </span>
+            </div>
+
+            <h3 class="title">{song.title}</h3>
+            <p class="genre">{song.genre}</p>
+            <p class="desc">{song.description}</p>
+
+            <a class="listen" href={song.link} target="_blank" rel="noopener noreferrer">
+              <span class="play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14">
+                  <path d="M8 5v14l11-7z" fill="currentColor" />
+                </svg>
+              </span>
+              <span>Listen on {song.tool}</span>
+              <svg
+                class="arrow"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 17L17 7M17 7H8M17 7v9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .catalog {
+    position: relative;
+    z-index: 2;
+    padding: clamp(4rem, 8vh, 7rem) clamp(1.25rem, 5vw, 4rem) clamp(5rem, 10vh, 8rem);
+  }
+
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 700;
+  }
+
+  .gradient-text {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.4s ease, background 0.4s ease;
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .tool-suno .card-bg {
+    background: radial-gradient(500px 250px at 80% -10%, rgba(192, 132, 252, 0.32), transparent 70%);
+  }
+  .tool-udio .card-bg {
+    background: radial-gradient(500px 250px at 80% -10%, rgba(244, 114, 182, 0.32), transparent 70%);
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-strong);
+    background: var(--surface-strong);
+  }
+
+  .card:hover .card-bg {
+    opacity: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .number {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-strong);
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .pill-suno {
+    background: rgba(192, 132, 252, 0.12);
+    color: #d8b4fe;
+  }
+  .pill-suno .pill-dot {
+    background: #c084fc;
+    box-shadow: 0 0 10px #c084fc;
+  }
+
+  .pill-udio {
+    background: rgba(244, 114, 182, 0.12);
+    color: #fbcfe8;
+  }
+  .pill-udio .pill-dot {
+    background: #f472b6;
+    box-shadow: 0 0 10px #f472b6;
+  }
+
+  .title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .genre {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  .desc {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .listen {
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    width: fit-content;
+    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .listen:hover {
+    background: var(--gradient);
+    color: #0b0b14;
+    border-color: transparent;
+    transform: translateX(2px);
+  }
+
+  .listen:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .play {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gradient);
+    color: #0b0b14;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .arrow {
+    transition: transform 0.3s ease;
+    margin-left: 0.15rem;
+  }
+</style>
